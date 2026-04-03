@@ -1,0 +1,15 @@
+Flask==3.1.1
+python-dateutil==2.9.0.post0
+jsonschema==4.21.1
+smbus2==0.4.2
+Flask-SQLAlchemy==3.1.1
+gevent==24.2.1
+Flask-Bcrypt==1.0.1
+Flask-Login==0.6.3
+Flask-WTF==1.2.1
+adafruit-circuitpython-pca9685
+adafruit-circuitpython-dht
+soundfile
+esptool>=4.5.1
+pyserial>=3.5
+python-vlc

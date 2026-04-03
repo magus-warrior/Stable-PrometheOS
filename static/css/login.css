@@ -1,0 +1,52 @@
+/* login.css - dedicated styles for the authentication screen */
+
+.login-wrapper {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Expand login page to full width, bypassing base template's container */
+main.container {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.login-card {
+  background: var(--glass-bg, rgba(255,255,255,0.85));
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--bs-border-color, #ced4da);
+  border-radius: var(--radius, .5rem);
+  box-shadow: 0 0 20px var(--theme-glow, rgba(0,255,255,0.5));
+  color: var(--bs-body-color, #212529);
+}
+
+.login-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3rem;
+  text-transform: uppercase;
+  background: linear-gradient(60deg,#ff4500,#ffd700,#ff4500);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: fireGlow 4s ease-in-out infinite, bgShift 12s linear infinite;
+  display: inline-block;
+}
+
+html.dark .login-logo {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.4);
+}
+
+html:not(.dark) .login-logo {
+  -webkit-text-stroke: 1px rgba(0,0,0,0.2);
+}
+
+@keyframes fireGlow {
+  0%,100% { text-shadow: 0 0 6px #ff4500, 0 0 12px #ffd700; }
+  50% { text-shadow: 0 0 12px #ff4500, 0 0 18px #ffd700; }
+}
+

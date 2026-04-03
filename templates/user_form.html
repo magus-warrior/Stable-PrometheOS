@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}User{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-3">
+  <div class="col-md-6">
+    <form method="post">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.username.label(class="form-label") }}
+        {{ form.username(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.password.label(class="form-label") }}
+        {{ form.password(class="form-control") }}
+      </div>
+      <div class="form-check mb-3">
+        {{ form.is_admin(class="form-check-input") }}
+        {{ form.is_admin.label(class="form-check-label") }}
+      </div>
+      <div class="mb-3">
+        {{ form.access_level.label(class="form-label") }}
+        {{ form.access_level(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.days.label(class="form-label") }}
+        {{ form.days(class="form-select", multiple=True) }}
+      </div>
+      <div class="mb-3">
+        {{ form.start.label(class="form-label") }}
+        {{ form.start(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.end.label(class="form-label") }}
+        {{ form.end(class="form-control") }}
+      </div>
+      {% for field in form %}
+        {% for error in field.errors %}
+          <div class="text-danger small">{{ error }}</div>
+        {% endfor %}
+      {% endfor %}
+      {{ form.submit(class="btn btn-primary") }}
+    </form>
+  </div>
+</div>
+{% endblock %}
+

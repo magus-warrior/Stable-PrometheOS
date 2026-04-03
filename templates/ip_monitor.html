@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network Interface Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='monitor/ip-monitor.css', v=asset_version) }}">
+</head>
+<body class="ip-monitor" data-feed-url="{{ ip_feed_url }}" data-json-url="{{ ip_json_url }}">
+  <main class="monitor-shell">
+    <header class="monitor-header">
+      <div>
+        <p class="monitor-title">Interface Lounge</p>
+        <p class="monitor-subtitle">Presence radar for IP triggers</p>
+      </div>
+      <div class="monitor-timestamp" id="ipMonitorTimestamp" aria-live="polite"></div>
+    </header>
+    <section class="ip-list" id="ipMonitorList" role="list" aria-live="polite" aria-label="Current interfaces"></section>
+    <template id="ipRowTemplate">
+      <article class="ip-card" role="listitem">
+        <div class="ip-card-header">
+          <div>
+            <p class="ip-label"></p>
+            <h2 class="ip-name"></h2>
+          </div>
+          <span class="ip-status-pill"></span>
+        </div>
+        <div class="ip-card-body">
+          <p class="ip-address"></p>
+          <p class="ip-meta"></p>
+        </div>
+      </article>
+    </template>
+    <section class="announcement-layer" id="monitorAnnouncement" aria-live="assertive" aria-hidden="true">
+      <div class="announcement-card">
+        <p class="announcement-title"></p>
+        <p class="announcement-body"></p>
+      </div>
+    </section>
+    <section class="ip-detail" id="ipDetailModal" aria-hidden="true">
+      <div class="ip-detail__backdrop" data-action="close-detail"></div>
+      <div class="ip-detail__card" role="dialog" aria-modal="true" aria-labelledby="ipDetailTitle">
+        <header class="ip-detail__header">
+          <div>
+            <p class="ip-detail__eyebrow" id="ipDetailIp"></p>
+            <h2 class="ip-detail__title" id="ipDetailTitle"></h2>
+            <p class="ip-detail__subtitle" id="ipDetailSubtitle"></p>
+          </div>
+          <button type="button" class="ip-detail__close" data-action="close-detail" aria-label="Close detail">
+            &times;
+          </button>
+        </header>
+        <div class="ip-detail__body">
+          <canvas id="ipDetailChart" width="900" height="280" role="img" aria-label="Presence timeline"></canvas>
+          <div class="ip-detail__summary" id="ipDetailSummary"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script id="ipMonitorBootstrap" type="application/json">{{ initial_payload | tojson }}</script>
+  <script src="{{ url_for('static', filename='monitor/ip-monitor.js', v=asset_version) }}" defer></script>
+</body>
+</html>

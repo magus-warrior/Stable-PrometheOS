@@ -1,0 +1,269 @@
+{
+  "interfaces": {
+    "mcp0": {
+      "type": "MCP23017",
+      "bus": 1,
+      "address": "0x27"
+    }
+  },
+    "settings": {
+    "touch_debounce": 0.5,
+    "sensor_debounce": 1.0,
+    "touch_sensitivity": 0.2,
+    "touch_alpha": 0.3,
+    "sensor_alpha": 0.3,
+    "show_intro": true,
+    "force_pins": false,
+    "poll_interval": 0.1,
+    "asr_engine": "vosk"
+  },
+  "devices": [
+    {
+      "interface": "mcp0",
+      "pin": 0,
+      "name": "Back Door Lock",
+      "type": "relay",
+      "group": "test",
+      "value": 0,
+      "timer": 1,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Security"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 1,
+      "name": "Unused Relay",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 0,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Misc"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 2,
+      "name": "Bathroom Touch Sensor",
+      "type": "sensor",
+      "group": "Ungrouped",
+      "value": 0,
+      "pull": "up",
+      "sensor_type": "button",
+      "schedule": [],
+      "short_triggers": [
+        8,
+        11,
+        12
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 3,
+      "name": "temp",
+      "type": "sensor",
+      "group": "Ungrouped",
+      "value": 1,
+      "sensor_type": "sensor",
+      "use_ema": true,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Sensors"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 4,
+      "name": "Front Sensor",
+      "type": "sensor",
+      "group": "Ungrouped",
+      "value": 0,
+      "active_low": true,
+      "pull": "up",
+      "sensor_type": "button",
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Sensors"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 5,
+      "name": "Back Touch Sensor",
+      "type": "sensor",
+      "group": "Ungrouped",
+      "value": 0,
+      "active_low": true,
+      "sensor_type": "button",
+      "schedule": [],
+      "short_triggers": [
+        0
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 6,
+      "name": "Back Gate Sensor",
+      "type": "sensor",
+      "group": "Ungrouped",
+      "value": 1,
+      "active_low": true,
+      "sensor_type": "button",
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Sensors"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 7,
+      "name": "Jose Room Touch Sensor",
+      "type": "sensor",
+      "group": "Ungrouped",
+      "value": 0,
+      "sensor_type": "button",
+      "schedule": [],
+      "short_triggers": [
+        9,
+        10
+      ],
+      "categories": [
+        "Controls"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 8,
+      "name": "Bathroom fan",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 1,
+      "timer": 0,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Climate"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 9,
+      "name": "Jose Room Fan",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 0,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Climate"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 10,
+      "name": "Jose room light",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 1,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Lighting"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 11,
+      "name": "Bathroom light",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 0,
+      "timer": 0,
+      "schedule": [],
+      "short_triggers": [],
+      "timer_on": 0,
+      "timer_off": 0,
+      "categories": [
+        "Lighting"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 12,
+      "name": "Bathroom Amp",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 1,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Audio"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 13,
+      "name": "Jose Room Amp",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 0,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Audio"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 14,
+      "name": "Back Gate Lock",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 1,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Security"
+      ]
+    },
+    {
+      "interface": "mcp0",
+      "pin": 15,
+      "name": "Front Door Lock",
+      "type": "relay",
+      "group": "Ungrouped",
+      "value": 1,
+      "schedule": [],
+      "short_triggers": [],
+      "categories": [
+        "Security"
+      ]
+    }
+  ],
+  "categories": [
+    "Audio",
+    "Climate",
+    "Controls",
+    "Lighting",
+    "Misc",
+    "Security",
+    "Sensors"
+  ],
+  "ip_access": {
+    "allow": [],
+    "block": []
+  }
+}

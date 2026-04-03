@@ -1,0 +1,41 @@
+@media (max-width: 576px) {
+  #seqModal .modal-dialog {
+    max-width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Ensure sequence group buttons are visible in light and dark themes */
+html[data-theme] .btn-light {
+  --bs-btn-color: #212529;
+  --bs-btn-bg: #f8f9fa;
+  --bs-btn-border-color: #f8f9fa;
+}
+
+html[data-theme] .btn-outline-light {
+  --bs-btn-color: #f8f9fa;
+  --bs-btn-border-color: #f8f9fa;
+}
+
+html[data-theme="kubrick"] .btn-outline-light {
+  --bs-btn-color: #212529;
+}
+
+/* Cleaner layout for sequence editor rows */
+#seqModal .move-row,
+#seqModal .move-group {
+  background-color: var(--glass-bg);
+  padding: 0.5rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.25rem;
+}
+
+#seqModal .move-row:not(:last-child),
+#seqModal .move-group:not(:last-child) {
+  margin-bottom: 0.5rem;
+}
+
+#seqModal .move-group > .group-moves {
+  margin-top: 0.5rem;
+}

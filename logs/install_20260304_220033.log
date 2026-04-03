@@ -1,0 +1,231 @@
+[2026-03-04 22:00:33] Using network interface: eth0
+[2026-03-04 22:00:33] Using IP address: 192.168.7.208
+Create or reuse /home/orangepi/HomeAuto/.venv and install Python dependencies? [y/N]: [2026-03-04 22:00:46] Setting up Python virtual environment
+[2026-03-04 22:00:46] COMMAND: python3 -m venv "/home/orangepi/HomeAuto/.venv"
+Error: Command '['/home/orangepi/HomeAuto/.venv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.
+[2026-03-04 22:00:47] EXIT: 1
+[2026-03-04 22:00:47] Standard venv creation failed; retrying with --without-pip
+[2026-03-04 22:00:47] COMMAND: python3 -m venv --without-pip "/home/orangepi/HomeAuto/.venv"
+[2026-03-04 22:00:47] EXIT: 0
+[2026-03-04 22:00:47] COMMAND: curl -fsSL https://bootstrap.pypa.io/get-pip.py -o "/tmp/tmp.vmk2kzulMn"
+[2026-03-04 22:00:47] EXIT: 0
+[2026-03-04 22:00:47] COMMAND: "/home/orangepi/HomeAuto/.venv/bin/python" "/tmp/tmp.vmk2kzulMn"
+Collecting pip
+  Using cached pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+Using cached pip-26.0.1-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.0.1
+    Uninstalling pip-26.0.1:
+      Successfully uninstalled pip-26.0.1
+Successfully installed pip-26.0.1
+[2026-03-04 22:00:51] EXIT: 0
+[2026-03-04 22:00:51] COMMAND: "/home/orangepi/HomeAuto/.venv/bin/python" -m pip install --upgrade pip
+Requirement already satisfied: pip in ./.venv/lib/python3.11/site-packages (26.0.1)
+[2026-03-04 22:00:52] EXIT: 0
+[2026-03-04 22:00:52] COMMAND: "/home/orangepi/HomeAuto/.venv/bin/python" -m pip install -r requirements.txt
+Requirement already satisfied: Flask in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 3)) (3.1.3)
+Requirement already satisfied: Flask-Bcrypt in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 4)) (1.0.1)
+Requirement already satisfied: Flask-Login in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 5)) (0.6.3)
+Requirement already satisfied: Flask-SQLAlchemy in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 6)) (3.1.1)
+Requirement already satisfied: Flask-WTF in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 7)) (1.2.2)
+Requirement already satisfied: SQLAlchemy in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 8)) (2.0.48)
+Requirement already satisfied: WTForms in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 9)) (3.2.1)
+Requirement already satisfied: gevent in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 10)) (25.9.1)
+Requirement already satisfied: jsonschema in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 11)) (4.26.0)
+Requirement already satisfied: python-dateutil in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 12)) (2.9.0.post0)
+Requirement already satisfied: smbus2 in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 13)) (0.6.0)
+Requirement already satisfied: adafruit-circuitpython-pca9685 in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 14)) (3.4.20)
+Requirement already satisfied: adafruit-circuitpython-dht in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 15)) (4.0.10)
+Requirement already satisfied: sounddevice in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 16)) (0.5.5)
+Requirement already satisfied: soundfile in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 17)) (0.13.1)
+Requirement already satisfied: vosk in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 18)) (0.3.45)
+Requirement already satisfied: prometheus_client in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 19)) (0.24.1)
+Requirement already satisfied: python-vlc in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 20)) (3.0.21203)
+Requirement already satisfied: fastapi in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 21)) (0.135.1)
+Requirement already satisfied: uvicorn in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 22)) (0.41.0)
+Requirement already satisfied: gunicorn in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 23)) (25.1.0)
+Requirement already satisfied: asgiref in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 24)) (3.11.1)
+Requirement already satisfied: a2wsgi in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 25)) (1.10.10)
+Requirement already satisfied: python-multipart in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 26)) (0.0.22)
+Requirement already satisfied: requests in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 27)) (2.32.5)
+Requirement already satisfied: python-dotenv in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 28)) (1.2.2)
+Requirement already satisfied: Pillow in ./.venv/lib/python3.11/site-packages (from -r requirements.txt (line 29)) (12.1.1)
+Requirement already satisfied: blinker>=1.9.0 in ./.venv/lib/python3.11/site-packages (from Flask->-r requirements.txt (line 3)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in ./.venv/lib/python3.11/site-packages (from Flask->-r requirements.txt (line 3)) (8.3.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in ./.venv/lib/python3.11/site-packages (from Flask->-r requirements.txt (line 3)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in ./.venv/lib/python3.11/site-packages (from Flask->-r requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in ./.venv/lib/python3.11/site-packages (from Flask->-r requirements.txt (line 3)) (3.0.3)
+Requirement already satisfied: werkzeug>=3.1.0 in ./.venv/lib/python3.11/site-packages (from Flask->-r requirements.txt (line 3)) (3.1.6)
+Requirement already satisfied: bcrypt>=3.1.1 in ./.venv/lib/python3.11/site-packages (from Flask-Bcrypt->-r requirements.txt (line 4)) (5.0.0)
+Requirement already satisfied: greenlet>=1 in ./.venv/lib/python3.11/site-packages (from SQLAlchemy->-r requirements.txt (line 8)) (3.3.2)
+Requirement already satisfied: typing-extensions>=4.6.0 in ./.venv/lib/python3.11/site-packages (from SQLAlchemy->-r requirements.txt (line 8)) (4.15.0)
+Requirement already satisfied: zope.event in ./.venv/lib/python3.11/site-packages (from gevent->-r requirements.txt (line 10)) (6.1)
+Requirement already satisfied: zope.interface in ./.venv/lib/python3.11/site-packages (from gevent->-r requirements.txt (line 10)) (8.2)
+Requirement already satisfied: attrs>=22.2.0 in ./.venv/lib/python3.11/site-packages (from jsonschema->-r requirements.txt (line 11)) (25.4.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in ./.venv/lib/python3.11/site-packages (from jsonschema->-r requirements.txt (line 11)) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in ./.venv/lib/python3.11/site-packages (from jsonschema->-r requirements.txt (line 11)) (0.37.0)
+Requirement already satisfied: rpds-py>=0.25.0 in ./.venv/lib/python3.11/site-packages (from jsonschema->-r requirements.txt (line 11)) (0.30.0)
+Requirement already satisfied: six>=1.5 in ./.venv/lib/python3.11/site-packages (from python-dateutil->-r requirements.txt (line 12)) (1.17.0)
+Requirement already satisfied: Adafruit-Blinka in ./.venv/lib/python3.11/site-packages (from adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (8.70.0)
+Requirement already satisfied: adafruit-circuitpython-register in ./.venv/lib/python3.11/site-packages (from adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (1.11.1)
+Requirement already satisfied: adafruit-circuitpython-busdevice in ./.venv/lib/python3.11/site-packages (from adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (5.2.15)
+Requirement already satisfied: cffi in ./.venv/lib/python3.11/site-packages (from sounddevice->-r requirements.txt (line 16)) (2.0.0)
+Requirement already satisfied: numpy in ./.venv/lib/python3.11/site-packages (from soundfile->-r requirements.txt (line 17)) (2.4.2)
+Requirement already satisfied: tqdm in ./.venv/lib/python3.11/site-packages (from vosk->-r requirements.txt (line 18)) (4.67.3)
+Requirement already satisfied: srt in ./.venv/lib/python3.11/site-packages (from vosk->-r requirements.txt (line 18)) (3.5.3)
+Requirement already satisfied: websockets in ./.venv/lib/python3.11/site-packages (from vosk->-r requirements.txt (line 18)) (16.0)
+Requirement already satisfied: starlette>=0.46.0 in ./.venv/lib/python3.11/site-packages (from fastapi->-r requirements.txt (line 21)) (0.52.1)
+Requirement already satisfied: pydantic>=2.7.0 in ./.venv/lib/python3.11/site-packages (from fastapi->-r requirements.txt (line 21)) (2.12.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./.venv/lib/python3.11/site-packages (from fastapi->-r requirements.txt (line 21)) (0.4.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./.venv/lib/python3.11/site-packages (from fastapi->-r requirements.txt (line 21)) (0.0.4)
+Requirement already satisfied: h11>=0.8 in ./.venv/lib/python3.11/site-packages (from uvicorn->-r requirements.txt (line 22)) (0.16.0)
+Requirement already satisfied: packaging in ./.venv/lib/python3.11/site-packages (from gunicorn->-r requirements.txt (line 23)) (26.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in ./.venv/lib/python3.11/site-packages (from requests->-r requirements.txt (line 27)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in ./.venv/lib/python3.11/site-packages (from requests->-r requirements.txt (line 27)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in ./.venv/lib/python3.11/site-packages (from requests->-r requirements.txt (line 27)) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in ./.venv/lib/python3.11/site-packages (from requests->-r requirements.txt (line 27)) (2026.2.25)
+Requirement already satisfied: pycparser in ./.venv/lib/python3.11/site-packages (from cffi->sounddevice->-r requirements.txt (line 16)) (3.0)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.11/site-packages (from pydantic>=2.7.0->fastapi->-r requirements.txt (line 21)) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in ./.venv/lib/python3.11/site-packages (from pydantic>=2.7.0->fastapi->-r requirements.txt (line 21)) (2.41.5)
+Requirement already satisfied: anyio<5,>=3.6.2 in ./.venv/lib/python3.11/site-packages (from starlette>=0.46.0->fastapi->-r requirements.txt (line 21)) (4.12.1)
+Requirement already satisfied: Adafruit-PlatformDetect>=3.70.1 in ./.venv/lib/python3.11/site-packages (from Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (3.88.0)
+Requirement already satisfied: Adafruit-PureIO>=1.1.7 in ./.venv/lib/python3.11/site-packages (from Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (1.1.11)
+Requirement already satisfied: binho-host-adapter>=0.1.6 in ./.venv/lib/python3.11/site-packages (from Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (0.1.6)
+Requirement already satisfied: pyftdi>=0.40.0 in ./.venv/lib/python3.11/site-packages (from Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (0.57.1)
+Requirement already satisfied: adafruit-circuitpython-typing in ./.venv/lib/python3.11/site-packages (from Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (1.12.3)
+Requirement already satisfied: sysv_ipc>=1.1.0 in ./.venv/lib/python3.11/site-packages (from Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (1.2.0)
+Requirement already satisfied: pyserial in ./.venv/lib/python3.11/site-packages (from binho-host-adapter>=0.1.6->Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (3.5)
+Requirement already satisfied: pyusb!=1.2.0,>=1.0.0 in ./.venv/lib/python3.11/site-packages (from pyftdi>=0.40.0->Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (1.3.1)
+Requirement already satisfied: adafruit-circuitpython-requests in ./.venv/lib/python3.11/site-packages (from adafruit-circuitpython-typing->Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (4.1.15)
+Requirement already satisfied: Adafruit-Circuitpython-ConnectionManager in ./.venv/lib/python3.11/site-packages (from adafruit-circuitpython-requests->adafruit-circuitpython-typing->Adafruit-Blinka->adafruit-circuitpython-pca9685->-r requirements.txt (line 14)) (3.1.6)
+[2026-03-04 22:00:53] EXIT: 0
+[2026-03-04 22:00:53] COMMAND: "/home/orangepi/HomeAuto/.venv/bin/python" -m pip install -e .
+Obtaining file:///home/orangepi/HomeAuto
+ERROR: file:///home/orangepi/HomeAuto does not appear to be a Python project: neither 'setup.py' nor 'pyproject.toml' found.
+[2026-03-04 22:00:54] EXIT: 1
+Install system packages? [y/N]: [2026-03-04 22:00:57] Installing system packages
+[2026-03-04 22:00:57] COMMAND: sudo apt-get update
+Hit:1 http://ports.ubuntu.com jammy InRelease
+Hit:2 http://ports.ubuntu.com jammy-security InRelease
+Hit:3 http://ports.ubuntu.com jammy-updates InRelease
+Hit:4 http://ports.ubuntu.com jammy-backports InRelease
+Hit:5 https://mirrors.aliyun.com/docker-ce/linux/ubuntu jammy InRelease
+Hit:6 https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu jammy InRelease
+Reading package lists...
+[2026-03-04 22:01:02] EXIT: 0
+[2026-03-04 22:01:02] COMMAND: sudo apt-get install -y python3 python3-pip python3-venv build-essential git curl unzip portaudio19-dev ffmpeg vlc libasound2-dev alsa-utils cargo clang pkg-config libssl-dev cmake nginx openssl
+Reading package lists...
+Building dependency tree...
+Reading state information...
+alsa-utils is already the newest version (1.2.6-1ubuntu1).
+build-essential is already the newest version (12.9ubuntu3).
+pkg-config is already the newest version (0.29.2-1ubuntu3).
+clang is already the newest version (1:14.0-55~exp2).
+portaudio19-dev is already the newest version (19.6.0-1.1).
+vlc is already the newest version (3.0.16-1build7).
+curl is already the newest version (7.81.0-1ubuntu1.22).
+git is already the newest version (1:2.34.1-1ubuntu1.17).
+libasound2-dev is already the newest version (1.2.6.1-1ubuntu1.1).
+libssl-dev is already the newest version (3.0.2-0ubuntu1.21).
+nginx is already the newest version (1.18.0-6ubuntu14.8).
+openssl is already the newest version (3.0.2-0ubuntu1.21).
+cargo is already the newest version (1.75.0+dfsg0ubuntu1~bpo0-0ubuntu0.22.04).
+ffmpeg is already the newest version (7:4.4.2-0ubuntu0.22.04.1).
+python3-pip is already the newest version (22.0.2+dfsg-1ubuntu0.7).
+cmake is already the newest version (3.22.1-1ubuntu1.22.04.2).
+python3 is already the newest version (3.10.6-1~22.04.1).
+unzip is already the newest version (6.0-26ubuntu3.2).
+python3-venv is already the newest version (3.10.6-1~22.04.1).
+The following packages were automatically installed and are no longer required:
+  dctrl-tools distro-info-data fonts-ubuntu gir1.2-glib-2.0
+  gir1.2-packagekitglib-1.0 iso-codes keyutils libappstream4 libdw1
+  libgirepository-1.0-1 libglib2.0-bin libgstreamer1.0-0 libnetplan0
+  libnfsidmap1 libpackagekit-glib2-18 libstemmer0d libunwind8 libxmlb2
+  packagekit plymouth-label python-apt-common rpcbind
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 145 not upgraded.
+[2026-03-04 22:01:05] EXIT: 0
+Install Arduino CLI and ESP32 core for firmware builds? [y/N]: [2026-03-04 22:01:09] Skipped Arduino CLI installation
+[2026-03-04 22:01:09] Arduino CLI not detected.
+Install and configure nginx reverse proxy with local TLS? [y/N]: [2026-03-04 22:01:11] Installing nginx
+[2026-03-04 22:01:11] COMMAND: sudo apt-get install -y nginx
+Reading package lists...
+Building dependency tree...
+Reading state information...
+nginx is already the newest version (1.18.0-6ubuntu14.8).
+The following packages were automatically installed and are no longer required:
+  dctrl-tools distro-info-data fonts-ubuntu gir1.2-glib-2.0
+  gir1.2-packagekitglib-1.0 iso-codes keyutils libappstream4 libdw1
+  libgirepository-1.0-1 libglib2.0-bin libgstreamer1.0-0 libnetplan0
+  libnfsidmap1 libpackagekit-glib2-18 libstemmer0d libunwind8 libxmlb2
+  packagekit plymouth-label python-apt-common rpcbind
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 145 not upgraded.
+[2026-03-04 22:01:13] EXIT: 0
+[2026-03-04 22:01:13] Found existing local certificate and key in /home/orangepi/HomeAuto; validating SAN entries
+[2026-03-04 22:01:13] Existing certificate missing required SAN IP:192.168.7.208; will regenerate
+[2026-03-04 22:01:13] Generating self-signed TLS certificate for 192.168.7.208 in /home/orangepi/HomeAuto
+[2026-03-04 22:01:13] COMMAND: openssl req -x509 -newkey rsa:4096 -sha256 -days 3650 -nodes -keyout /home/orangepi/HomeAuto/local.key -out /home/orangepi/HomeAuto/local.crt -subj "/CN=192.168.7.208" -addext "subjectAltName=IP:192.168.7.208,IP:127.0.0.1,DNS:localhost,DNS:orangepi5"
+.......+.......+......+.................+...+.............+..+.......+........+....+......+........+.+........+.+..+....+...+..+.+............+..+.+.....+...+....+...+.........+.....+...+...+...+.........+.+...........+.+.................+...+.......+..+..........+.....................+...+..+............+.+.....+..........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+......+....+....................+...............+......+.+..........................+.........+.............+.....+.+............+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+...+...............+.......+..+.........+....+......+..............+......+.+...+...+.................+.+...........+.+.....+...+.......+...............+.....+...+..........+.........+.....+.........................+...+...+..............+.+...........+.+.....+...+.+...+...........+....+............+.....+...+.+..+...+.+...+......+..+...+.........+.+............+..+............+.+.....+..........+...+..............+...+.............+......+......+.....+....+...+....................+......+.......+.........+...+......+..+...+...................+......+............+..+......+.+.....+.+.........+...........+....+.....+.........+..........+.................+.........................+........+.......+..................+..+.......+.....+.......+...+......+.....+.......+..+..........+.....+......................+.....+........................+....+...+..+............+.........+......+....+......+...+..................+...+.....+...............+.........+.+.........+.....+......+..........+...........+...+...+....+...+.....+......+....+...+..+.............+........................+......+..+......+..........+.........+........+....+.....+.............+.................+....+.....+............+.........+.........+....+........+........................+......+....+...+....................+.+......+......+...+.....+......+.+.........+......+.....+.........+.............+......+..+.......+.....+...+.......+...........+..........+..+...................+..............+.......+.................+......+.+.......................+.+...........+...+............+................+........+.......+.....+.........+...+.+.....+.......+.....+....+...+...+..+............+.+........+....+..+...+......+...................+.....+.+......+...............+..................+............+......+..+......+.+...+........+.......+..+.+.................+...............+.+.....+.+......+.....+...+.....................+..........+..............+..........+.........+...+.....+..................+....+......+.........+..+.+........+.+......+...+..+.........+.............+..+......+............+.......+.....+...+...+...+..........+...........+..........+.....................+..+......+....+.....................+..+....+...+..+.............+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.+............+...+...+.+...+......+..+.........+...+.+.........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*........+..+......+....+..+.+..+.+.....+......+......+....+.....+.............+..+....+..............+...............+.......+......+..+......+......................+...............+..+......+.......+...+..+.........+.+..............+....+.....+....+........+.........+....+.....+......+..........+........+.......+.....+.+............+............+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+[2026-03-04 22:01:22] EXIT: 0
+[2026-03-04 22:01:22] COMMAND: sudo tee "/etc/nginx/sites-available/homeauto" >/dev/null <<'EOF_NGINX'
+[2026-03-04 22:01:22] EXIT: 0
+[2026-03-04 22:01:22] COMMAND: sudo ln -sf "/etc/nginx/sites-available/homeauto" /etc/nginx/sites-enabled/homeauto
+[2026-03-04 22:01:22] EXIT: 0
+[2026-03-04 22:01:22] COMMAND: sudo rm -f /etc/nginx/sites-enabled/default
+[2026-03-04 22:01:22] EXIT: 0
+[2026-03-04 22:01:22] COMMAND: sudo systemctl enable --now nginx
+Synchronizing state of nginx.service with SysV service script with /lib/systemd/systemd-sysv-install.
+Executing: /lib/systemd/systemd-sysv-install enable nginx
+[2026-03-04 22:01:23] EXIT: 0
+[2026-03-04 22:01:23] COMMAND: sudo nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+[2026-03-04 22:01:23] EXIT: 0
+[2026-03-04 22:01:23] COMMAND: sudo systemctl reload nginx
+[2026-03-04 22:01:23] EXIT: 0
+[2026-03-04 22:01:23] Keeping existing AUDIO_BASE_URL value in /root/.config/homeauto/.env
+Build Whisper (whisper.cpp)? [y/N]: [2026-03-04 22:01:33] Skipped Whisper build
+Build Piper TTS? [y/N]: [2026-03-04 22:01:35] Skipped Piper build
+Install Vosk model? [y/N]: [2026-03-04 22:01:36] Skipped Vosk installation
+Install Prometheus node exporter? [y/N]: [2026-03-04 22:01:37] Skipped node exporter installation
+Create Prometheus scrape config for HomeAuto? [y/N]: [2026-03-04 22:01:38] Skipped Prometheus scrape config
+[2026-03-04 22:01:38] Resolving runtime executable for services
+[2026-03-04 22:01:38] Resolved python at /home/orangepi/HomeAuto/.venv/bin/python
+Update start scripts to use /home/orangepi/HomeAuto/.venv/bin/python? [y/N]: [2026-03-04 22:01:41] Updating /home/orangepi/HomeAuto/start.sh to use managed local virtualenv (resolved python: /home/orangepi/HomeAuto/.venv/bin/python)
+[2026-03-04 22:01:41] Updating /home/orangepi/HomeAuto/start_audio_service.sh to use managed local virtualenv (resolved python: /home/orangepi/HomeAuto/.venv/bin/python)
+Create and enable homeauto systemd service? [y/N]: [2026-03-04 22:01:44] Configuring systemd service
+[2026-03-04 22:01:44] Writing systemd unit to /etc/systemd/system/homeauto.service
+[2026-03-04 22:01:44] EXIT: 0
+[2026-03-04 22:01:44] COMMAND: sudo systemctl daemon-reload
+[2026-03-04 22:01:45] EXIT: 0
+[2026-03-04 22:01:45] COMMAND: sudo systemctl enable homeauto.service
+[2026-03-04 22:01:45] EXIT: 0
+Install audio service and enable systemd unit? [y/N]: [2026-03-04 22:01:46] Installing audio service system packages
+[2026-03-04 22:01:46] COMMAND: sudo apt-get install -y vlc ffmpeg
+Reading package lists...
+Building dependency tree...
+Reading state information...
+vlc is already the newest version (3.0.16-1build7).
+ffmpeg is already the newest version (7:4.4.2-0ubuntu0.22.04.1).
+The following packages were automatically installed and are no longer required:
+  dctrl-tools distro-info-data fonts-ubuntu gir1.2-glib-2.0
+  gir1.2-packagekitglib-1.0 iso-codes keyutils libappstream4 libdw1
+  libgirepository-1.0-1 libglib2.0-bin libgstreamer1.0-0 libnetplan0
+  libnfsidmap1 libpackagekit-glib2-18 libstemmer0d libunwind8 libxmlb2
+  packagekit plymouth-label python-apt-common rpcbind
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 145 not upgraded.
+[2026-03-04 22:01:49] EXIT: 0
+[2026-03-04 22:01:49] Configuring audio service systemd unit
+[2026-03-04 22:01:49] Writing systemd unit to /etc/systemd/system/homeauto-audio.service
+[2026-03-04 22:01:49] EXIT: 0
+[2026-03-04 22:01:49] COMMAND: sudo systemctl daemon-reload
+[2026-03-04 22:01:49] EXIT: 0
+[2026-03-04 22:01:49] COMMAND: sudo systemctl enable --now homeauto-audio.service
+[2026-03-04 22:01:50] EXIT: 0
+[2026-03-04 22:01:50] Installation script complete
+[2026-03-04 22:01:50] Writing installation summary to install_status.json

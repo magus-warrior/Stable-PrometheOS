@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}ESP32 Devices{% endblock %}
+{% block content %}
+<div style="min-height:100vh">
+<h3 class="mt-3">ESP32 Devices</h3>
+{% if has_pending_registration %}
+<div class="alert alert-warning" role="alert">
+  Some ESP32 interfaces have a token and MAC but no IP address yet. Wi‑Fi must connect for <code>/api/esp32/register</code> to succeed. See
+  <a href="{{ esp32_troubleshoot_url }}" target="_blank" rel="noreferrer">troubleshooting steps</a>.
+</div>
+{% endif %}
+<table class="table table-sm">
+  <thead>
+    <tr><th>Name</th><th>Model / Schema</th><th>IP</th><th>Serial Port</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+  {% for d in devices %}
+    <tr>
+      <td>{{ d.name }}</td>
+      <td>
+        {% if d.board %}
+          <div>{{ d.board }}</div>
+        {% else %}
+          <span class="text-muted">Unknown</span>
+        {% endif %}
+        {% if d.detected_board %}
+          <div class="text-muted small">Detected: {{ d.detected_board }}</div>
+        {% endif %}
+        {% if d.schema_name %}
+          <div class="text-muted small">Schema: {{ d.schema_name }}</div>
+        {% endif %}
+        {% if d.schema_source %}
+          <div class="text-muted small">Source: {{ d.schema_source }}</div>
+        {% endif %}
+      </td>
+      <td>{{ d.ip or '-' }}</td>
+      <td>{{ d.serial_port or '-' }}</td>
+      <td>
+        {{ d.status or ('Online' if d.online else 'Offline') }}
+        {% if d.pending_registration %}<span class="badge bg-warning text-dark ms-2">Awaiting Wi‑Fi</span>{% endif %}
+        {% if d.connection_status == 'registration_error' %}<span class="badge bg-danger ms-2">Registration error</span>{% endif %}
+        {% if d.connection_detail %}
+          <div class="text-muted small">{{ d.connection_detail }}</div>
+        {% endif %}
+        {% if d.connection_updated_at %}
+          <div class="text-muted small">Last update: {{ d.connection_updated_at }}</div>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if not devices %}<p>No ESP32 interfaces found.</p>{% endif %}
+</div>
+{% endblock %}

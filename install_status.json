@@ -1,0 +1,13 @@
+{
+  "piper": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "python_dependencies": {"status": "failed", "log": "logs/install_20260304_232411.log", "code": 1, "non_zero": [1,1]},
+  "nginx": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "audio_service": {"status": "installed", "log": "logs/install_20260304_232411.log", "code": 0, "non_zero": []},
+  "arduino_cli": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "prometheus_scrape_config": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "system_packages": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "whisper": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "systemd_service": {"status": "installed", "log": "logs/install_20260304_232411.log", "code": 0, "non_zero": []},
+  "vosk": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []},
+  "node_exporter": {"status": "skipped", "log": "logs/install_20260304_232411.log", "code": -1, "non_zero": []}
+}

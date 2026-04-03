@@ -1,0 +1,56 @@
+.move-up,
+.move-down {
+  transition: transform 0.15s ease;
+}
+
+.move-up:hover,
+.move-up:active {
+  transform: translateY(-2px);
+}
+
+.move-down:hover,
+.move-down:active {
+  transform: translateY(2px);
+}
+
+.move-up.clicked {
+  animation: nudge-up 0.2s ease;
+}
+
+.move-down.clicked {
+  animation: nudge-down 0.2s ease;
+}
+
+@keyframes nudge-up {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes nudge-down {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+
+#createReelModal .modal-dialog {
+  height: 100%;
+  max-height: calc(100vh - 3rem);
+}
+
+#createReelModal .modal-content {
+  height: 100%;
+}
+
+#createReelForm {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+#createReelForm .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}

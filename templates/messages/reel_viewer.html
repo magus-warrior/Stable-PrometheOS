@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ (reel.slug if reel else slug) ~ ' · Reel' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/reel-viewer.css', v=asset_version) }}">
+</head>
+<body class="reel-body">
+  <div
+    id="reelRoot"
+    class="reel-root"
+    data-slug="{{ slug }}"
+    data-reel='{{ reel | tojson }}'
+    data-error="{{ error_message or '' }}"
+    data-default-duration="{{ default_duration }}"
+    data-sse-url="{{ url_for('messages.message_stream', slug=slug) }}"
+    data-sse-url-template="{{ sse_url_template }}"
+    data-pin-interface="{{ pin_interface or '' }}"
+    data-pin-number="{{ pin_number if pin_number is not none else '' }}"
+    data-pin-endpoint="{{ pin_endpoint or '' }}"
+    data-pin-refresh="{{ pin_refresh_interval }}"
+  >
+    <div id="reelSlide" class="reel-slide" role="presentation">
+      <div id="reelMedia" class="reel-media" hidden></div>
+      <div id="reelText" class="reel-text" aria-live="polite"></div>
+    </div>
+    <div id="reelStatus" class="reel-status" aria-live="polite">
+      <span class="reel-status-slug">{{ slug }}</span>
+      <span id="reelStatusDetail" class="reel-status-detail"></span>
+      <span id="reelStatusUpdated" class="reel-status-updated"></span>
+    </div>
+    <div id="reelError" class="reel-error" role="alert" hidden></div>
+  </div>
+  <script src="{{ url_for('static', filename='js/reel-viewer.js', v=asset_version) }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Sequences{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/sequences.css', v=asset_version) }}">
+{% endblock %}
+{% block content %}
+<div class="card mt-4 p-3">
+  <h3 class="mb-3">Sequences</h3>
+  {% if current_user.is_authenticated and current_user.role and current_user.role.name == 'admin' %}
+  <button type="button" id="btnAddSeq" class="btn btn-success btn-sm mb-2">Add Sequence</button>
+  {% endif %}
+  <div class="table-responsive">
+    <table class="table table-sm mb-0">
+      <thead>
+        <tr><th>Name</th><th>Category</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      {% for s in sequences %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td>{{ s.category }}</td>
+          <td>
+            <button type="button" class="btn btn-sm btn-primary seq-run" data-name="{{ s.name }}">Run</button>
+            {% if current_user.is_authenticated and current_user.role and current_user.role.name == 'admin' %}
+            <button type="button" class="btn btn-sm btn-secondary seq-edit" data-seq='{{ s|tojson|safe }}'>Edit</button>
+            <button type="button" class="btn btn-sm btn-danger seq-del" data-name="{{ s.name }}">Delete</button>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if not sequences %}<p class="mt-2">No sequences defined.</p>{% endif %}
+</div>
+{% if current_user.is_authenticated and current_user.role and current_user.role.name == 'admin' %}
+<div class="modal fade" id="seqModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <form id="seqForm" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="seqModalTitle">Add Sequence</h5>
+        <button type="button" class="btn-close theme-modal-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label class="form-label" for="seqName">Name</label>
+          <input id="seqName" class="form-control" required />
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="seqCategory">Category</label>
+          <input id="seqCategory" class="form-control" list="seqCategoryList" required />
+          <datalist id="seqCategoryList">
+            {% for c in categories %}<option value="{{ c }}"></option>{% endfor %}
+          </datalist>
+        </div>
+        <div class="mb-2">
+          <div class="small text-muted mb-1">Drag ☰ handles to reorder steps</div>
+          <button type="button" id="btnAddMove" class="btn btn-secondary btn-sm mb-2">Add Step</button>
+          <button type="button" id="btnAddMovePair" class="btn btn-secondary btn-sm mb-2">Add Pause+Step</button>
+          <button type="button" id="btnAddGroup" class="btn btn-secondary btn-sm mb-2">Add Group</button>
+          <div id="movesContainer"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal fade" id="groupModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <form id="groupForm" class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Add Group</h5>
+        <button type="button" class="btn-close theme-modal-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="groupNameInput">Group Name</label>
+        <input id="groupNameInput" class="form-control" list="groupNameList" placeholder="Select or enter group name" required />
+        <datalist id="groupNameList">
+          {% for g in groups %}<option value="{{ g.name }}"></option>{% endfor %}
+        </datalist>
+      </div>
+      <div class="modal-footer">
+        <button type="submit" class="btn btn-primary btn-sm">Add</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bootstrap/bootstrap.bundle.min.js', v=asset_version) }}"></script>
+<script>
+  window.AVAILABLE_DEVICES = {{ devices | tojson | safe }};
+  window.AVAILABLE_GROUPS = {{ groups | tojson | safe }};
+</script>
+<script src="{{ url_for('static', filename='js/sequences.js', v=asset_version) }}"></script>
+{% endblock %}

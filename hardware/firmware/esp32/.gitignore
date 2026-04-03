@@ -1,0 +1,2 @@
+# Generated ESP32 firmware images reconstructed from the bundled payloads
+*.bin

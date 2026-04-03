@@ -1,0 +1,29 @@
+# Baseline runtime dependencies mirrored from setup.cfg [options] install_requires.
+# Keep this file in sync with packaging metadata; optional groups stay in setup.cfg extras_require.
+Flask
+Flask-Bcrypt
+Flask-Login
+Flask-SQLAlchemy
+Flask-WTF
+SQLAlchemy
+WTForms
+gevent
+jsonschema
+python-dateutil
+smbus2
+adafruit-circuitpython-pca9685
+adafruit-circuitpython-dht
+sounddevice
+soundfile
+vosk
+prometheus_client
+python-vlc
+fastapi
+uvicorn
+gunicorn
+asgiref
+a2wsgi
+python-multipart
+requests
+python-dotenv
+Pillow

@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="mt-4 mb-5">
+  <h2 class="mb-3">System Settings</h2>
+  <p class="text-muted">Update runtime environment values used across the application.</p>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="card mb-4">
+      <div class="card-header">Network &amp; Runtime</div>
+      <div class="card-body row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.log_level.id }}">{{ form.log_level.label }}</label>
+          {{ form.log_level(class="form-select") }}
+          <div class="form-text">Controls verbosity for core logs.</div>
+          {% for error in form.log_level.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="{{ form.app_log.id }}">{{ form.app_log.label }}</label>
+          {{ form.app_log(class="form-control") }}
+          <div class="form-text">Absolute path for application log output.</div>
+          {% for error in form.app_log.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="{{ form.audio_service_port.id }}">{{ form.audio_service_port.label }}</label>
+          {{ form.audio_service_port(class="form-control", min="1", max="65535") }}
+          <div class="form-text">Port used by the audio service bridge.</div>
+          {% for error in form.audio_service_port.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.audio_base_url.id }}">{{ form.audio_base_url.label }}</label>
+          {{ form.audio_base_url(class="form-control", placeholder="http://homeauto.local:5001") }}
+          <div class="form-text">Optional override for the audio service base URL (use <code>http://</code> when TLS is not configured).</div>
+          {% for error in form.audio_base_url.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="{{ form.shutdown_timeout.id }}">{{ form.shutdown_timeout.label }}</label>
+          {{ form.shutdown_timeout(class="form-control", min="0", max="120", step="0.1") }}
+          <div class="form-text">Seconds to wait before shutdown (0 for immediate shutdown).</div>
+          {% for error in form.shutdown_timeout.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="{{ form.timezone.id }}">{{ form.timezone.label }}</label>
+          {{ form.timezone(class="form-control") }}
+          <div class="form-text">IANA timezone identifier (e.g., <code>UTC</code>).</div>
+          {% for error in form.timezone.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-2 d-flex align-items-center">
+          <div class="form-check">
+            {{ form.ignore_locks(class="form-check-input") }}
+            <label class="form-check-label" for="{{ form.ignore_locks.id }}">{{ form.ignore_locks.label }}</label>
+            <div class="form-text">Bypass lock checks.</div>
+          </div>
+        </div>
+        <div class="col-md-2 d-flex align-items-center">
+          <div class="form-check">
+            {{ form.sensor_debug(class="form-check-input") }}
+            <label class="form-check-label" for="{{ form.sensor_debug.id }}">{{ form.sensor_debug.label }}</label>
+            <div class="form-text">Enable verbose sensor logging.</div>
+          </div>
+        </div>
+        <div class="col-md-2 d-flex align-items-center">
+          <div class="form-check">
+            {{ form.mock_gpio(class="form-check-input") }}
+            <label class="form-check-label" for="{{ form.mock_gpio.id }}">{{ form.mock_gpio.label }}</label>
+            <div class="form-text">Use mocked GPIO pins.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header">Authentication &amp; Security</div>
+      <div class="card-body row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.secret_key.id }}">{{ form.secret_key.label }}</label>
+          {{ form.secret_key(class="form-control") }}
+          <div class="form-text">Used by Flask for session signing. Update carefully.</div>
+          {% for error in form.secret_key.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="{{ form.homeauto_sse_secret.id }}">{{ form.homeauto_sse_secret.label }}</label>
+          {{ form.homeauto_sse_secret(class="form-control") }}
+          <div class="form-text">Optional HMAC key for signing SSE payloads.</div>
+          {% for error in form.homeauto_sse_secret.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end">
+      {{ form.submit(class="btn btn-primary") }}
+    </div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+{% endblock %}

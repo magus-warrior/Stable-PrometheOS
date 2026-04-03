@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+homeauto.db
+backup/
+config.json
+app.log
+nohup.out
+.env

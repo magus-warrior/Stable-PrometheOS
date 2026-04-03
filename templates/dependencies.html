@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}System Setup{% endblock %}
+{% block content %}
+<div class="mt-4">
+  <h3>System Setup</h3>
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Status</th>
+        <th>Error Code</th>
+        <th>Log</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for name, info in dependencies.items() %}
+      <tr>
+        <td>{{ name }}</td>
+        <td>
+          {% if info.status == 'installed' %}
+          <span class="text-success">installed</span>
+          {% else %}
+          <span class="text-danger">missing</span>
+          {% endif %}
+        </td>
+        <td>{% if info.code is not none %}{{ info.code }}{% endif %}</td>
+        <td>{% if info.log %}<a href="{{ url_for('system.view_log', filename=info.log) }}">view log</a>{% endif %}</td>
+        <td>
+          <form action="{{ url_for('system.install_dependency', name=name) }}" method="post">
+            <button type="submit" class="btn btn-primary btn-sm">Install</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bootstrap/bootstrap.bundle.min.js', v=asset_version) }}"></script>
+{% endblock %}

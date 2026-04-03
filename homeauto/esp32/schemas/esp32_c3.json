@@ -1,0 +1,25 @@
+{
+  "board": "esp32_c3",
+  "version": 1,
+  "pins": {
+    "0":  ["ADC", "PWM", "BOOT_SENSITIVE"],
+    "1":  ["UART_TX"],
+    "2":  ["UART_RX"],
+    "3":  ["PWM"],
+    "4":  ["PWM", "ADC"],
+    "5":  ["PWM", "ADC"],
+    "6":  ["PWM", "ADC"],
+    "7":  ["PWM", "ADC"],
+    "8":  ["PWM", "ADC"],
+    "9":  ["PWM", "ADC"],
+    "10": ["PWM", "ADC"],
+    "18": ["USB_D-", "INPUT_ONLY"],
+    "19": ["USB_D+", "INPUT_ONLY"],
+    "20": ["BOOT_SENSITIVE"],
+    "21": ["I2C_SDA", "PWM"],
+    "22": ["I2C_SCL", "PWM"]
+  },
+  "usable_pins": [0,1,2,3,4,5,6,7,8,9,10,21,22],
+  "forbidden_pins": [18,19,20],
+  "notes": "Pins 18/19 are USB D-/D+ (input only). Pin 20 is strapping/boot pin."
+}

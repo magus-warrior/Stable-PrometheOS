@@ -1,0 +1,922 @@
+{% extends 'base.html' %}
+{% block title %}PrometheOS – Dashboard{% endblock %}
+{% block content %}
+<section id="dashboard" class="snap-section">
+<div id="introOverlay">
+  <h1 class="logo">PrometheOS</h1>
+</div>
+<div id="deviceGrid" class="device-grid-root"></div>
+<button id="timerToggle" type="button" class="btn floating-btn" data-bs-toggle="offcanvas" data-bs-target="#timerSidebar" aria-controls="timerSidebar">
+  <img src="{{ url_for('static', filename='icons/schedule.svg') }}" alt="schedule" class="icon">
+</button>
+<button id="statusToggle" type="button" class="btn floating-btn" data-bs-toggle="offcanvas" data-bs-target="#statusSidebar" aria-controls="statusSidebar">
+  <img src="{{ url_for('static', filename='icons/bolt.svg') }}" alt="status" class="icon">
+</button>
+<button id="audioToggle" type="button" class="btn floating-btn" data-bs-toggle="offcanvas" data-bs-target="#audioSidebar" aria-controls="audioSidebar">
+  <img src="{{ url_for('static', filename='icons/volume_up.svg') }}" alt="audio" class="icon">
+</button>
+<button id="btn-mic" type="button" class="btn floating-btn">
+  <img src="{{ url_for('static', filename='icons/mic.svg') }}" alt="mic" class="icon">
+</button>
+{% if current_user.role.name == 'admin' %}
+<button id="settingsToggle" type="button" class="btn floating-btn" data-bs-toggle="offcanvas" data-bs-target="#settingsSidebar" aria-controls="settingsSidebar">
+  <img src="{{ url_for('static', filename='icons/tune.svg') }}" alt="settings" class="icon">
+</button>
+{% endif %}
+<div class="offcanvas offcanvas-end" tabindex="-1" id="timerSidebar">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Timers &amp; Schedules</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <form id="sidebarTimerForm" class="mb-4">
+      <div class="mb-2">
+        <select id="sidebarDevice" class="form-select form-select-sm"></select>
+      </div>
+      <div class="mb-2">
+        <input id="sidebarMinutes" type="number" min="1" class="form-control form-control-sm" placeholder="Minutes">
+      </div>
+      <div class="mb-3">
+        <select id="sidebarState" class="form-select form-select-sm">
+          <option value="1">Turn ON</option>
+          <option value="0">Turn OFF</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm w-100">Schedule</button>
+    </form>
+
+    <ul class="nav nav-tabs mb-3" id="timerSidebarTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="timer-sidebar-timers-tab" data-bs-toggle="tab" data-bs-target="#timer-sidebar-timers-panel" type="button" role="tab" aria-controls="timer-sidebar-timers-panel" aria-selected="true">Timers</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="timer-sidebar-locks-tab" data-bs-toggle="tab" data-bs-target="#timer-sidebar-locks-panel" type="button" role="tab" aria-controls="timer-sidebar-locks-panel" aria-selected="false">Locks</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="timer-sidebar-schedules-tab" data-bs-toggle="tab" data-bs-target="#timer-sidebar-schedules-panel" type="button" role="tab" aria-controls="timer-sidebar-schedules-panel" aria-selected="false">Schedules</button>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="timerSidebarTabContent">
+      <div class="tab-pane fade show active" id="timer-sidebar-timers-panel" role="tabpanel" aria-labelledby="timer-sidebar-timers-tab" tabindex="0">
+        <h6>Active Timers</h6>
+        <ul id="sidebarTimerList" class="list-group list-group-flush mb-3"></ul>
+      </div>
+      <div class="tab-pane fade" id="timer-sidebar-locks-panel" role="tabpanel" aria-labelledby="timer-sidebar-locks-tab" tabindex="0">
+        <h6>Active Locks</h6>
+        <ul id="sidebarLockList" class="list-group list-group-flush mb-3"></ul>
+      </div>
+      <div class="tab-pane fade" id="timer-sidebar-schedules-panel" role="tabpanel" aria-labelledby="timer-sidebar-schedules-tab" tabindex="0">
+        <h6>Schedules</h6>
+        <div id="scheduleBlocks" class="d-flex flex-column gap-2"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Live Status Sidebar -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="statusSidebar">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Live Devices</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <ul class="nav nav-tabs" id="statusTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="relays-tab" data-bs-toggle="tab" data-bs-target="#relays" type="button" role="tab">Relays</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="sensors-tab" data-bs-toggle="tab" data-bs-target="#sensors" type="button" role="tab">Sensors</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="touch-tab" data-bs-toggle="tab" data-bs-target="#touch" type="button" role="tab">Touch</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="rfid-tab" data-bs-toggle="tab" data-bs-target="#rfid" type="button" role="tab">RFID</button>
+      </li>
+    </ul>
+    <div class="tab-content p-2" id="statusTabContent">
+      <div class="tab-pane fade show active" id="relays" role="tabpanel">
+        <ul id="liveRelays" class="list-group list-group-flush"></ul>
+      </div>
+      <div class="tab-pane fade" id="sensors" role="tabpanel">
+        <ul id="liveSensors" class="list-group list-group-flush"></ul>
+      </div>
+      <div class="tab-pane fade" id="touch" role="tabpanel">
+        <ul id="liveTouch" class="list-group list-group-flush"></ul>
+      </div>
+      <div class="tab-pane fade" id="rfid" role="tabpanel">
+        <ul id="liveRFID" class="list-group list-group-flush"></ul>
+      </div>
+    </div>
+</div>
+</div>
+
+<!-- Audio Sidebar -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="audioSidebar">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Audio</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body audio-sidebar-body">
+    <ul class="nav nav-tabs audio-sidebar-tabs" id="audioSidebarTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="audio-library-tab" data-bs-toggle="tab" data-bs-target="#audio-library-panel" type="button" role="tab" aria-controls="audio-library-panel" aria-selected="true">Library</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="audio-usb-tab" data-bs-toggle="tab" data-bs-target="#audio-usb-panel" type="button" role="tab" aria-controls="audio-usb-panel" aria-selected="false">USB</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="audio-playback-tab" data-bs-toggle="tab" data-bs-target="#audio-playback-panel" type="button" role="tab" aria-controls="audio-playback-panel" aria-selected="false">Playback</button>
+      </li>
+    </ul>
+    <div class="tab-content audio-sidebar-tab-content" id="audioSidebarTabContent">
+      <div class="tab-pane fade show active" id="audio-library-panel" role="tabpanel" aria-labelledby="audio-library-tab" tabindex="0">
+        <div class="card audio-card shadow-sm border-0">
+          <div class="card-body">
+            <div class="d-flex flex-column mb-3">
+              <h5 class="card-title mb-1">Library</h5>
+              <p class="text-muted small mb-0">Upload tracks or tap a song to drop it into the playlist.</p>
+            </div>
+            <form id="audioUploadForm" class="mb-3">
+              <label for="audioFile" class="form-label small text-uppercase text-muted fw-semibold">Upload Track</label>
+              <div class="input-group input-group-sm">
+                <input type="file" id="audioFile" accept=".mp3,.wav,.ogg" class="form-control" required>
+                <button type="submit" class="btn btn-primary">Upload</button>
+              </div>
+            </form>
+            <div class="mb-2">
+              <label for="audioLibrarySearch" class="form-label small text-uppercase text-muted fw-semibold">Library Tracks</label>
+              <input type="search" id="audioLibrarySearch" class="form-control form-control-sm" placeholder="Search tracks…">
+            </div>
+            <div id="audioLibrary" class="list-group list-group-flush"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="audio-usb-panel" role="tabpanel" aria-labelledby="audio-usb-tab" tabindex="0">
+        <div class="card audio-card shadow-sm border-0" id="audioUsbSection">
+          <div class="card-body">
+            <div class="d-flex flex-column mb-3">
+              <h5 class="card-title mb-1">USB Sources</h5>
+              <p class="text-muted small mb-0">Browse connected storage and queue music directly from your drive.</p>
+            </div>
+            <div class="mb-3">
+              <label for="audioUsbSelect" class="form-label small text-uppercase text-muted fw-semibold">Device</label>
+              <select id="audioUsbSelect" class="form-select form-select-sm">
+                <option value="">Select a device…</option>
+              </select>
+            </div>
+            <div id="audioUsbEmpty" class="text-muted small py-3">Connect a USB drive to browse music.</div>
+            <div id="audioUsbBrowser" class="audio-usb-browser d-none">
+              <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-2">
+                <nav id="audioUsbBreadcrumb" class="audio-breadcrumb small"></nav>
+                <div id="audioUsbMeta" class="text-muted small"></div>
+              </div>
+              <div id="audioUsbLoading" class="text-muted small py-2 d-none">Loading…</div>
+              <div id="audioUsbList" class="list-group list-group-flush"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="audio-playback-panel" role="tabpanel" aria-labelledby="audio-playback-tab" tabindex="0">
+        <div class="card audio-card shadow-sm border-0">
+          <div class="card-body">
+            <div class="d-flex flex-column mb-3">
+              <h5 class="card-title mb-1">Playback</h5>
+              <p class="text-muted small mb-0">Build a queue, control playback, and monitor what’s playing.</p>
+            </div>
+        <div class="mb-3">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <span class="text-uppercase small text-muted fw-semibold">Playlist</span>
+          </div>
+          <div id="audioPlaylist" class="list-group list-group-flush audio-playlist"></div>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+          <button id="audioPlay" type="button" class="btn btn-primary btn-sm">Play</button>
+          <button id="audioPause" type="button" class="btn btn-outline-light btn-sm">Pause</button>
+          <button id="audioStop" type="button" class="btn btn-outline-danger btn-sm">Stop</button>
+          <button id="audioSkip" type="button" class="btn btn-outline-primary btn-sm ms-md-auto">Skip</button>
+          <button id="audioClear" type="button" class="btn btn-outline-warning btn-sm">Clear Queue</button>
+          <div class="form-check form-switch ms-md-auto">
+            <input id="audioLoop" class="form-check-input" type="checkbox">
+            <label class="form-check-label" for="audioLoop">Loop</label>
+          </div>
+        </div>
+        <div id="audioStatus" class="small text-muted mb-2"></div>
+        <div class="audio-now-playing mb-3">
+          <div class="text-uppercase small text-muted fw-semibold mb-1">Now Playing</div>
+          <div id="audioCurrent" class="small text-muted border rounded p-2">Nothing playing</div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="audio-queue-card">
+              <div class="text-uppercase small text-muted fw-semibold mb-1">Queue</div>
+              <div id="audioQueueState" class="list-group list-group-flush"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="audio-queue-card">
+              <div class="text-uppercase small text-muted fw-semibold mb-1">Interrupts</div>
+              <div id="audioPriorityQueue" class="list-group list-group-flush"></div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="audio-queue-card">
+              <div class="text-uppercase small text-muted fw-semibold mb-1">Clips</div>
+              <div id="audioClipQueue" class="list-group list-group-flush"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if current_user.role and current_user.role.name == 'admin' %}
+<!-- Interface Sidebar -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="ifaceSidebar">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Interfaces</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="d-grid gap-3">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <div class="d-flex justify-content-between align-items-center">
+            <span>Interfaces</span>
+            <span class="text-muted small">Manage hardware interfaces</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="text-muted small mb-3">Select an interface to edit it or add a new connection.</p>
+          <ul id="ifaceList" class="list-group list-group-flush mb-3"></ul>
+          <div class="border-top pt-3 mt-3">
+            <h6 class="text-uppercase small text-muted mb-2">Add or Update</h6>
+            <form id="ifaceForm" class="mb-3">
+              <div class="row g-2">
+                <div class="col-12">
+                  <input name="name" class="form-control form-control-sm" placeholder="Name" required>
+                </div>
+                <div class="col-12">
+                  <select name="type" class="form-select form-select-sm">
+                    <option value="GPIO">GPIO</option>
+                    <option value="MCP23017">MCP23017</option>
+                    <option value="PCA9685">PCA9685</option>
+                    <option value="TCA9548A">TCA9548A</option>
+                    <option value="ESP32">ESP32</option>
+                  </select>
+                </div>
+                <div class="col-sm-6" data-iface-field="direct-i2c">
+                  <input name="bus" type="number" class="form-control form-control-sm" placeholder="Bus">
+                </div>
+                <div class="col-sm-6" data-iface-field="direct-i2c">
+                  <input name="address" class="form-control form-control-sm" placeholder="Address">
+                </div>
+                <div class="col-sm-6 d-none" data-iface-field="mux-i2c-child">
+                  <input name="mux_interface" class="form-control form-control-sm" placeholder="Mux Interface">
+                </div>
+                <div class="col-sm-6 d-none" data-iface-field="mux-i2c-child">
+                  <input name="mux_channel" type="number" min="0" max="7" class="form-control form-control-sm" placeholder="Mux Channel (0-7)">
+                </div>
+                <div class="col-sm-6 d-none" data-iface-field="esp32">
+                  <input name="ip" class="form-control form-control-sm" placeholder="Device IP">
+                </div>
+                <div class="col-sm-6 d-none" data-iface-field="esp32">
+                  <input name="token" class="form-control form-control-sm" placeholder="Access Token">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm w-100 mt-3">Add/Update</button>
+              <button type="button" id="ifaceCancelEdit" class="btn btn-outline-secondary btn-sm w-100 mt-2 d-none">Cancel Edit</button>
+            </form>
+            <div class="alert alert-warning small mb-0">Removing an interface deletes all pins.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span>ESP32 Registration</span>
+          <span class="text-muted small">Accept terminal provisioning registration payloads (IP required; MAC optional on first pairing)</span>
+        </div>
+        <div class="card-body">
+          <div class="mb-2">
+            <select id="esp32RegisterSelect" class="form-select form-select-sm"></select>
+          </div>
+          <div class="mb-2">
+            <label for="esp32RegisterToken" class="form-label small mb-1">Token</label>
+            <input id="esp32RegisterToken" class="form-control form-control-sm font-monospace" type="text" readonly>
+          </div>
+          <div class="d-flex align-items-center gap-2 mb-3 small">
+            <span class="text-muted">Status</span>
+            <span id="esp32RegisterStatus" class="badge bg-secondary">Unavailable</span>
+          </div>
+          <form id="esp32RegisterForm" class="row g-2">
+            <div class="col-sm-6">
+              <input id="esp32RegisterIp" class="form-control form-control-sm" type="text" placeholder="Device IP">
+            </div>
+            <div class="col-sm-6">
+              <input id="esp32RegisterMac" class="form-control form-control-sm" type="text" placeholder="Device MAC (optional on first register)">
+            </div>
+            <div class="col-12 d-grid">
+              <button type="submit" class="btn btn-outline-primary btn-sm">Mark Registered</button>
+            </div>
+          </form>
+          <div id="esp32RegisterFeedback" class="small mt-2 text-muted"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if current_user.role.name == 'admin' %}
+<!-- Settings Sidebar -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="settingsSidebar">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Settings</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="accordion" id="settingsAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingSettings">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSettings" aria-expanded="false" aria-controls="collapseSettings">
+            Settings
+          </button>
+        </h2>
+        <div id="collapseSettings" class="accordion-collapse collapse" aria-labelledby="headingSettings" data-bs-parent="#settingsAccordion">
+          <div class="accordion-body">
+            <form id="settingsForm">
+              {% set global_settings = ['touch_debounce', 'sensor_debounce', 'touch_sensitivity', 'sensor_threshold', 'touch_alpha', 'sensor_alpha', 'touch_on_threshold', 'touch_off_threshold', 'poll_interval'] %}
+              {% set hidden_settings = ['gpio_pin_modes', 'gpio_pin_auto_caps', 'esp32_schema_library', 'esp32_schema_assignments'] %}
+              {% for key in global_settings %}
+                {% set info = setting_info[key] %}
+                <div class="mb-3">
+                  <label class="form-label" for="setting-{{ key }}">{{ key.replace('_',' ')|title }}</label>
+                  <input class="form-control form-control-sm setting-input" id="setting-{{ key }}" data-key="{{ key }}" type="number" step="0.01">
+                  <div class="setting-help">{{ info.description }} Default: {{ info.default }}</div>
+                </div>
+              {% endfor %}
+              {% for key, info in setting_info.items() %}
+                {% if key not in global_settings and key not in hidden_settings and not key.startswith('screen_') %}
+                  {% set def = info.default %}
+                  <div class="mb-3">
+                  {% if def is boolean %}
+                  <div class="form-check form-switch">
+                    <input class="form-check-input setting-input" type="checkbox" id="setting-{{ key }}" data-key="{{ key }}">
+                    <label class="form-check-label" for="setting-{{ key }}">{{ key.replace('_',' ')|title }}</label>
+                    <div class="setting-help">{{ info.description }} Default: {{ def }}</div>
+                  </div>
+                  {% elif key == 'timezone' %}
+                  <label class="form-label" for="setting-{{ key }}">{{ key.replace('_',' ')|title }}</label>
+                  <select class="form-select form-select-sm setting-input" id="setting-{{ key }}" data-key="{{ key }}"></select>
+                  <div class="setting-help">{{ info.description }} Default: {{ def }}</div>
+                  {% else %}
+                  <label class="form-label" for="setting-{{ key }}">{{ key.replace('_',' ')|title }}</label>
+                  <input class="form-control form-control-sm setting-input" id="setting-{{ key }}" data-key="{{ key }}" {% if def is number %}type="number"{% else %}type="text"{% endif %}>
+                  <div class="setting-help">{{ info.description }} Default: {{ def }}</div>
+                  {% endif %}
+                  </div>
+                {% endif %}
+              {% endfor %}
+              <button id="btnSaveSettings" type="button" class="btn btn-primary btn-sm w-100 btn-save-settings">Save</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingIP">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIP" aria-expanded="false" aria-controls="collapseIP">
+            IP Access
+          </button>
+        </h2>
+        <div id="collapseIP" class="accordion-collapse collapse" aria-labelledby="headingIP" data-bs-parent="#settingsAccordion">
+          <div class="accordion-body">
+            <div class="mb-2">
+              <label for="ipAllow" class="form-label">Allow IPs (one per line)</label>
+              <textarea id="ipAllow" class="form-control form-control-sm" rows="2"></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="ipBlock" class="form-label">Block IPs (one per line)</label>
+              <textarea id="ipBlock" class="form-control form-control-sm" rows="2"></textarea>
+            </div>
+            <button id="btnSaveIP" type="button" class="btn btn-primary btn-sm w-100 btn-save-settings">Save</button>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingImport">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImport" aria-expanded="false" aria-controls="collapseImport">
+            Import Config
+          </button>
+        </h2>
+        <div id="collapseImport" class="accordion-collapse collapse" aria-labelledby="headingImport" data-bs-parent="#settingsAccordion">
+          <div class="accordion-body">
+            <div class="mb-2">
+              <label for="importFile" class="form-label">Import Config (JSON)</label>
+              <input id="importFile" type="file" accept="application/json" class="form-control form-control-sm" />
+            </div>
+            <button id="btnImport" type="button" class="btn btn-warning btn-sm w-100">Import</button>
+            <button id="btnExport" type="button" class="btn btn-secondary btn-sm w-100 mt-2">Export</button>
+            <div class="mt-3">
+              <label for="backupSelect" class="form-label">Available Backups</label>
+              <select id="backupSelect" class="form-select form-select-sm mb-2"></select>
+              <button id="btnRestoreBackup" type="button" class="btn btn-danger btn-sm w-100">Restore Selected Backup</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingMaint">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMaint" aria-expanded="false" aria-controls="collapseMaint">
+            Maintenance
+          </button>
+        </h2>
+        <div id="collapseMaint" class="accordion-collapse collapse" aria-labelledby="headingMaint" data-bs-parent="#settingsAccordion">
+          <div class="accordion-body">
+            <button id="btnAutoSetup" type="button" class="btn btn-danger btn-sm w-100">Auto Setup GPIO</button>
+            <div class="form-text text-danger">Warning: this will erase the database</div>
+            <button id="btnResetDB" type="button" class="btn btn-warning btn-sm w-100 mt-2">Reset Database</button>
+            <button id="btnCreateDB" type="button" class="btn btn-secondary btn-sm w-100 mt-2">Create Tables</button>
+            <button id="btnResetExtenders" type="button" class="btn btn-secondary btn-sm w-100 mt-2">Reset Extenders</button>
+            <button id="btnForcePins" type="button" class="btn btn-secondary btn-sm w-100 mt-2">Force Pins Now</button>
+            <button id="regenCertBtn" type="button" class="btn btn-secondary btn-sm w-100 mt-2">Regenerate SSL Cert</button>
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingAdmin">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAdmin" aria-expanded="false" aria-controls="collapseAdmin">
+            Administration
+          </button>
+        </h2>
+        <div id="collapseAdmin" class="accordion-collapse collapse" aria-labelledby="headingAdmin" data-bs-parent="#settingsAccordion">
+          <div class="accordion-body d-grid gap-2">
+            <div class="dropdown">
+              <button id="btn-new" class="btn btn-success btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">New</button>
+              <ul class="dropdown-menu" aria-labelledby="btn-new">
+                <li><a id="menu-add-device" class="dropdown-item" href="#">Device</a></li>
+                <li><a id="menu-add-oled" class="dropdown-item" href="#">OLED Screen</a></li>
+                <li><a id="menu-interfaces" class="dropdown-item" href="#" data-bs-toggle="offcanvas" data-bs-target="#ifaceSidebar" aria-controls="ifaceSidebar">Interface</a></li>
+              </ul>
+            </div>
+            <a href="{{ url_for('sequences_page') }}" class="btn btn-secondary btn-sm">Sequences</a>
+            <a href="{{ url_for('messages_page') }}" class="btn btn-secondary btn-sm">Messages</a>
+            <a href="{{ url_for('ip_triggers.ip_triggers_page') }}" class="btn btn-secondary btn-sm">IP Triggers</a>
+            <a href="{{ url_for('desktop_dashboard') }}" class="btn btn-outline-info btn-sm">Desktop Editor</a>
+            <a href="{{ url_for('esp32_devices_page') }}" class="btn btn-secondary btn-sm">ESP32 Devices</a>
+            <a href="{{ url_for('system.dependencies_page') }}" class="btn btn-secondary btn-sm">System Setup</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+{% if current_user.role and current_user.role.name == 'admin' %}
+<!-- Device Modal -->
+<div class="modal fade" id="deviceModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog {{ 'modal-xl modal-fullscreen-lg-down' if fullscreen_device_modal else 'modal-lg' }} modal-dialog-scrollable modal-dialog-centered">
+    <form
+      id="deviceForm"
+      class="modal-content shadow-lg"
+      data-strobe-min="{{ '%.2f'|format(strobe_min) }}"
+      data-strobe-max="{{ '%.2f'|format(strobe_max) }}"
+    >
+      <div class="modal-header">
+        <h5 class="modal-title">Device</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" name="pin" />
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label">Name</label>
+            <input name="name" class="form-control form-control-sm" required />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">GPIO Pin</label>
+            <input name="pin_disp" list="pinList" class="form-control form-control-sm" />
+            <datalist id="pinList"></datalist>
+            <div id="pinWarn" class="form-text text-warning"></div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Type</label>
+            <select name="type" class="form-select form-select-sm" required>
+              <option value="relay">Relay</option>
+              <option value="touch">Touch</option>
+              <option value="sensor">Sensor</option>
+              <option value="dht22">DHT22</option>
+              <option value="analog">Analog</option>
+              <option value="i2c">I2C</option>
+              <option value="motor_board">Motor board via I²C</option>
+              <option value="spi">SPI</option>
+              <option value="servo">Servo</option>
+            </select>
+            <div id="typeInfo" class="form-text text-muted d-none"></div>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Interface</label>
+            <select name="interface" class="form-select form-select-sm"></select>
+          </div>
+        </div>
+        <div class="row g-3 mt-2">
+          <div class="col-md-2">
+            <label class="form-label">Active Low</label>
+            <select name="active_low" class="form-select form-select-sm">
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Debounce (s)</label>
+            <input name="debounce" type="number" step="0.01" class="form-control form-control-sm" />
+            <div class="form-text">Values &gt;1s noticeably delay responses; 0.2–0.5s is typical.</div>
+          </div>
+          <div class="col-md-5 col-lg-4 d-none" id="strobeToggleWrap">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="form-check form-switch mb-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="strobeEnabled"
+                  name="strobe_enabled"
+                />
+                <label class="form-check-label" for="strobeEnabled">Strobe Mode</label>
+              </div>
+              <div class="flex-grow-1 d-none" id="strobeRateWrap">
+                <label class="form-label mb-1" for="strobeRate">Strobe Rate</label>
+                <div class="input-group input-group-sm">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="strobeRate"
+                    name="strobe_rate"
+                    step="0.1"
+                    min="{{ '%.2f'|format(strobe_min) }}"
+                    max="{{ '%.2f'|format(strobe_max) }}"
+                    aria-describedby="strobeRateHelp"
+                    inputmode="decimal"
+                  />
+                  <span class="input-group-text">Hz</span>
+                </div>
+                <div class="form-text" id="strobeRateHelp">
+                  Allowed {{ '%.2f'|format(strobe_min) }}–{{ '%.2f'|format(strobe_max) }} Hz.
+                </div>
+              </div>
+              <div class="form-text mb-0 w-100">Rapid pulse output for relays.</div>
+            </div>
+          </div>
+          <div class="col-md-5 col-lg-4 d-none" id="autoOffWrap">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+              <div class="form-check form-switch mb-0">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="autoOffEnabled"
+                  name="auto_off_enabled"
+                />
+                <label class="form-check-label" for="autoOffEnabled">Auto Off</label>
+              </div>
+              <div class="flex-grow-1 d-none" id="autoOffMsWrap">
+                <label class="form-label mb-1" for="autoOffMs">On Time</label>
+                <div class="input-group input-group-sm">
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="autoOffMs"
+                    name="auto_off_ms"
+                    step="100"
+                    min="500"
+                    inputmode="numeric"
+                  />
+                  <span class="input-group-text">ms</span>
+                </div>
+                <div class="form-text">Minimum 500 ms.</div>
+              </div>
+              <div class="form-text mb-0 w-100">Momentary relay pulse; applies to touches and trigger actions too.</div>
+            </div>
+          </div>
+          <div class="col-md-2 d-none" id="pullWrap">
+            <label class="form-label">Pull Resistor</label>
+            <select name="pull" class="form-select form-select-sm">
+              <option value="up" selected>Pull Up</option>
+              <option value="down">Pull Down</option>
+              <option value="tri">Floating</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Categories</label>
+            <input name="categories" list="categoryOptions" class="form-control form-control-sm" placeholder="comma separated" />
+            <datalist id="categoryOptions"></datalist>
+          </div>
+          <div class="col-md-3 d-none" id="cooldownGroupWrap">
+            <label class="form-label">Cooldown Group</label>
+            <div class="input-group input-group-sm">
+              <select name="cooldown_group" id="cooldownGroupInput" class="form-select">
+                <option value="">Select cooldown group</option>
+              </select>
+              <button type="button" id="cooldownGroupAddBtn" class="btn btn-outline-secondary">Add group</button>
+            </div>
+            <div class="input-group input-group-sm mt-2 d-none" id="cooldownGroupCreateWrap">
+              <input id="cooldownGroupCreateInput" class="form-control" placeholder="New group name" />
+              <button type="button" id="cooldownGroupCreateConfirm" class="btn btn-outline-primary">Create</button>
+              <button type="button" id="cooldownGroupCreateCancel" class="btn btn-outline-secondary">Cancel</button>
+            </div>
+            <div class="form-text">Sensors with the same label share triggers and timers.</div>
+          </div>
+          <div class="col-md-2 d-none" id="forceRearmWrap">
+            <div class="form-check mt-4">
+              <input name="force_rearm" id="forceRearmToggle" class="form-check-input" type="checkbox" />
+              <label class="form-check-label" for="forceRearmToggle">Force Rearm</label>
+            </div>
+            <div class="form-text">Reset legacy sensors when linked relays turn off.</div>
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="touchSensWrap">
+          <div class="col-md-3" data-sensor-types="touch">
+            <label class="form-label">Touch Sensitivity</label>
+            <input name="touch_sensitivity" type="number" step="0.01" class="form-control form-control-sm" />
+          </div>
+          <div class="col-md-3" data-sensor-types="sensor">
+            <label class="form-label">Sensor Threshold</label>
+            <input name="sensor_threshold" type="number" step="0.01" class="form-control form-control-sm" />
+          </div>
+          <div class="col-md-3" data-sensor-types="touch">
+            <label class="form-label">Touch On Threshold</label>
+            <input name="touch_on_threshold" type="number" step="0.01" class="form-control form-control-sm" />
+          </div>
+          <div class="col-md-3" data-sensor-types="touch">
+            <label class="form-label">Touch Off Threshold</label>
+            <input name="touch_off_threshold" type="number" step="0.01" class="form-control form-control-sm" />
+          </div>
+          <div class="col-md-3" data-sensor-types="sensor">
+            <div class="form-check mt-4">
+              <input name="use_ema" id="useEma" class="form-check-input" type="checkbox" />
+              <label class="form-check-label" for="useEma">Use EMA</label>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="analogWrap">
+          <div class="col-md-3">
+            <label class="form-label">Analog Level</label>
+            <input name="analog_level" type="number" min="0" max="1023" class="form-control form-control-sm" />
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="i2cWrap">
+          <div class="col-md-3">
+            <label class="form-label">SDA Pin</label>
+            <select name="sda" id="sdaSelect" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">SCL Pin</label>
+            <select name="scl" id="sclSelect" class="form-select form-select-sm"></select>
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="i2cOptionsWrap">
+          <div class="col-12">
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2">
+              <div class="flex-grow-1 small text-muted" id="i2cSelectionSummary"></div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="spiWrap">
+          <div class="col-md-3">
+            <label class="form-label">MOSI</label>
+            <select name="mosi" id="mosiSelect" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">MISO</label>
+            <select name="miso" id="misoSelect" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">SCK</label>
+            <select name="sck" id="sckSelect" class="form-select form-select-sm"></select>
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="servoWrap">
+          <div class="col-md-3">
+            <label class="form-label">Channel</label>
+            <input name="servo_channel" type="number" min="0" max="15" class="form-control form-control-sm" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Angle</label>
+            <input name="servo_angle" type="number" min="0" max="180" class="form-control form-control-sm" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Duty Cycle</label>
+            <input name="servo_duty" type="number" step="0.01" class="form-control form-control-sm" />
+          </div>
+        </div>
+        <div class="row g-3 mt-2 d-none" id="multiPinsWrap">
+          <div class="col-md-4">
+            <label class="form-label" for="multiPins">Pins</label>
+            <select id="multiPins" name="pins" class="form-select form-select-sm" multiple></select>
+            <div id="multiPinsWarn" class="form-text text-danger d-none"></div>
+          </div>
+        </div>
+        <hr class="border-secondary" />
+        <h6>Schedules <small class="text-muted">(RFC 5545 RRULE)</small></h6>
+        <ul id="schList" class="list-group list-group-flush mb-3"></ul>
+        <div class="row g-3 mb-3 align-items-end" id="schedRow">
+          <div class="col-12 col-md-3">
+            <label class="form-label" for="schedMode">Mode</label>
+            <select id="schedMode" class="form-select form-select-sm">
+              <option value="recurring">Recurring</option>
+              <option value="one_time">One-time</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label" for="schedTime">Start</label>
+            <input id="schedTime" type="time" step="60" inputmode="numeric" class="form-control form-control-sm" />
+          </div>
+          <div class="col-12 col-md-3 d-none" id="schedDateWrap">
+            <label class="form-label" for="schedDate">Date</label>
+            <input id="schedDate" type="date" class="form-control form-control-sm" />
+          </div>
+          <div class="col-12 col-md-3">
+            <label class="form-label d-none" for="schedEnd">End</label>
+            <input id="schedEnd" type="time" step="60" inputmode="numeric" placeholder="End" class="form-control form-control-sm d-none" />
+          </div>
+          <div class="col-12 col-lg-4" id="schedDaysWrap">
+            <label class="form-label d-block" for="dayChecks">Days</label>
+            <div id="dayChecks" class="d-flex flex-wrap gap-1">
+              {% for d in ['MO','TU','WE','TH','FR','SA','SU'] %}
+              <label class="form-check form-check-inline small"><input class="form-check-input" type="checkbox" value="{{ d }}">{{ d }}</label>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="col-6 col-md-2">
+            <label class="form-label" for="schedAction">Action</label>
+            <select id="schedAction" class="form-select form-select-sm">
+              <option value="ON">ON</option>
+              <option value="OFF">OFF</option>
+            </select>
+          </div>
+          <div class="col-6 col-md-2">
+            <div class="form-check sched-persist-check">
+              <input id="schedPersist" class="form-check-input" type="checkbox">
+              <label class="form-check-label" for="schedPersist">Persist</label>
+            </div>
+          </div>
+          <div class="col-12 col-md-2">
+            <button id="schedAdd" type="button" class="btn btn-outline-success btn-sm w-100">Add</button>
+          </div>
+        </div>
+        <div id="trigWrap" class="d-none">
+        <h6 class="mt-4">Triggers</h6>
+        <div class="row g-3 mb-3">
+          <div class="col">
+            <ul class="nav nav-tabs mb-2 d-none" id="sensorTriggerTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="sensor-trigger-active-tab" data-bs-toggle="tab" data-bs-target="#sensor-trigger-active-pane" type="button" role="tab" aria-controls="sensor-trigger-active-pane" aria-selected="true">Active</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sensor-trigger-inactive-tab" data-bs-toggle="tab" data-bs-target="#sensor-trigger-inactive-pane" type="button" role="tab" aria-controls="sensor-trigger-inactive-pane" aria-selected="false">Inactive</button>
+              </li>
+            </ul>
+            <div class="trigger-grid-header small text-muted mb-2" aria-hidden="true">
+              <span>Target</span>
+              <span>Action</span>
+              <span>Timer (s)</span>
+              <span>Audio</span>
+              <span>Force</span>
+            </div>
+            <div id="shortSel" class="p-2 border rounded trigger-grid-body"></div>
+            <div id="sensorTriggerTabContent" class="tab-content d-none">
+              <div class="tab-pane fade show active p-2 border rounded trigger-grid-body" id="sensor-trigger-active-pane" role="tabpanel" aria-labelledby="sensor-trigger-active-tab"></div>
+              <div class="tab-pane fade p-2 border rounded trigger-grid-body" id="sensor-trigger-inactive-pane" role="tabpanel" aria-labelledby="sensor-trigger-inactive-tab"></div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="deviceDelete" type="button" class="btn btn-danger me-auto d-none">Delete</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- OLED Screen Modal -->
+<div class="modal fade" id="oledScreenModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form id="oledScreenForm" class="modal-content shadow-lg">
+      <div class="modal-header">
+        <h5 class="modal-title">OLED Screen</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="oledScreenProfile" class="form-label">Screen Profile</label>
+          <select id="oledScreenProfile" class="form-select form-select-sm"></select>
+          <div class="form-text">Select an existing screen profile or choose New profile.</div>
+        </div>
+        <div class="mb-3">
+          <label for="oledScreenName" class="form-label">Profile Name</label>
+          <input id="oledScreenName" class="form-control form-control-sm" placeholder="Living Room OLED">
+        </div>
+        <div class="mb-3">
+          <label for="oledScreenInterface" class="form-label">Interface</label>
+          <select id="oledScreenInterface" class="form-select form-select-sm" required></select>
+          <div class="form-text">Choose the interface the OLED display is connected to.</div>
+          <div id="oledScreenInterfaceDetails" class="form-text"></div>
+        </div>
+        <div class="mb-3">
+          <label for="oledScreenBus" class="form-label">I2C Bus</label>
+          <input id="oledScreenBus" type="number" min="0" class="form-control form-control-sm" placeholder="1">
+          <div class="form-text">Defaults to bus 1 when left blank.</div>
+        </div>
+        <div class="mb-3">
+          <label for="oledScreenAddress" class="form-label">I2C Address</label>
+          <input id="oledScreenAddress" class="form-control form-control-sm" placeholder="0x3C">
+          <div class="form-text">Enter the hexadecimal address of the display. Default: 0x3C.</div>
+        </div>
+        <div id="oledScreenPinRow" class="row g-2 d-none">
+          <div class="col-6">
+            <label for="oledScreenSda" class="form-label">SDA Pin</label>
+            <select id="oledScreenSda" class="form-select form-select-sm"></select>
+          </div>
+          <div class="col-6">
+            <label for="oledScreenScl" class="form-label">SCL Pin</label>
+            <select id="oledScreenScl" class="form-select form-select-sm"></select>
+          </div>
+        </div>
+        <div id="oledScreenPinsAutoNote" class="form-text d-none">Pin assignments will be detected automatically for this interface.</div>
+        <div class="mt-3">
+          <label for="oledScreenSlug" class="form-label">Message Slug</label>
+          <input id="oledScreenSlug" class="form-control form-control-sm" placeholder="screen-display">
+          <div class="form-text">Optional unique identifier for the generated display message. Default: screen-display.</div>
+        </div>
+        <div class="mt-3">
+          <label for="oledScreenMessage" class="form-label">Message Text</label>
+          <textarea id="oledScreenMessage" class="form-control form-control-sm" rows="3" placeholder="Enter display text" required></textarea>
+          <div class="form-text">Content to show on the OLED screen.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div class="modal fade" id="categoryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Manage Categories</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="categoryList" class="list-group mb-3"></ul>
+        <input id="categoryName" type="text" class="form-control" placeholder="Category name" />
+        <div class="mt-3">
+          <label for="catStrobeRate" class="form-label">Strobe Speed (<span id="catStrobeRateValue">2.0</span> Hz)</label>
+          <input id="catStrobeRate" type="range" class="form-range" min="0.5" max="20" step="0.1" value="2" />
+          <div class="strobe-presets">
+            <button id="catPresetSlow" type="button" class="btn btn-outline-secondary btn-sm">Slow</button>
+            <button id="catPresetSlowMed" type="button" class="btn btn-outline-secondary btn-sm">Slow-Med</button>
+            <button id="catPresetMedium" type="button" class="btn btn-outline-secondary btn-sm">Medium</button>
+            <button id="catPresetFast" type="button" class="btn btn-outline-secondary btn-sm">Fast Attack</button>
+            <button id="catPresetInsanity" type="button" class="btn btn-outline-danger btn-sm">Insanity</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="catCreate" type="button" class="btn btn-primary">Create</button>
+        <button id="catRename" type="button" class="btn btn-secondary">Rename</button>
+        <button id="catDelete" type="button" class="btn btn-danger">Delete</button>
+        <button id="catTouchOff" type="button" class="btn btn-danger">Disable Touch</button>
+        <button id="catTouchOn" type="button" class="btn btn-success">Enable Touch</button>
+        <button id="catStrobeOn" type="button" class="btn btn-info">Strobe On</button>
+        <button id="catStrobeOff" type="button" class="btn btn-dark">Strobe Off</button>
+        <button id="catOff" type="button" class="btn btn-warning">Turn Off Relays</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+<div class="toast-container"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bootstrap/bootstrap.bundle.min.js', v=asset_version) }}"></script>
+<script>
+  window.USER_ROLE = "{{ 'admin' if current_user.is_authenticated and current_user.role and current_user.role.name == 'admin' else 'user' }}";
+  window.SETTING_INFO = {{ setting_info|tojson }};
+  window.AUDIO_BASE_URL = {{ audio_url|tojson }};
+</script>
+<script type="module" src="{{ url_for('static', filename='js/main.js', v=asset_version) }}"></script>
+<script type="module" src="{{ url_for('static', filename='js/esp32.js', v=asset_version) }}"></script>
+{% endblock %}

@@ -1,0 +1,6 @@
+prune scripts
+prune hardware
+recursive-include hardware/firmware *
+include docs/sample_config.json
+graft templates
+graft static

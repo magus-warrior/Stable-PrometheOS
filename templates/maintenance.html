@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Maintenance{% endblock %}
+{% block content %}
+<div class="mt-4">
+  <h3>Maintenance Mode</h3>
+  <p class="text-danger">Database load failed: {{ error|safe }}</p>
+  <form id="importForm" class="mb-3" enctype="multipart/form-data">
+    <input type="file" name="file" accept="application/json" class="form-control form-control-sm mb-2" />
+    <button type="submit" class="btn btn-primary btn-sm">Import Config</button>
+  </form>
+  <div id="restoreSection" class="mb-3">
+    <label for="backupSelect" class="form-label">Restore from Backup</label>
+    <div class="input-group">
+      <select id="backupSelect" class="form-select form-select-sm"></select>
+      <button id="btnRestoreBackup" class="btn btn-danger btn-sm">Restore Selected Backup</button>
+    </div>
+  </div>
+  <div class="d-grid gap-2 col-sm-4">
+    <button id="btnImportDefault" class="btn btn-warning btn-sm">Rebuild from config.json</button>
+    <button id="btnResetDB" class="btn btn-danger btn-sm">Reset from backup</button>
+    <button id="btnAutoSetup" class="btn btn-danger btn-sm">Auto Setup GPIO</button>
+    <button id="btnCreateDB" class="btn btn-secondary btn-sm">Create Database</button>
+    <button id="btnRetry" class="btn btn-success btn-sm">Try Again</button>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bootstrap/bootstrap.bundle.min.js', v=asset_version) }}"></script>
+<script src="{{ url_for('static', filename='js/maintenance.js', v=asset_version) }}"></script>
+{% endblock %}
