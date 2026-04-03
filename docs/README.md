@@ -632,6 +632,20 @@ Use optional extras when needed (for example, ESP32 flashing tools):
 
 Set `HOMEAUTO_VENV_AUTO_UPDATE=1` if you want `start.sh` and `start_audio_service.sh` to re-run dependency sync (`pip install -r requirements.txt` and `pip install -e .`) on each start.
 
+
+### Cleaning generated artifacts
+
+HomeAuto may create local artifacts during install/runtime, including `.venv/`, `piper/`, `whisper.cpp/`, database WAL/SHM files, uploaded media, and install logs.
+
+From the repository root, use:
+
+```bash
+./scripts/cleanup_generated_artifacts.sh --dry-run
+./scripts/cleanup_generated_artifacts.sh
+```
+
+Always run `--dry-run` first so you can verify what will be removed.
+
 ### Audio service dependencies
 
 Audio HTTP endpoints require the audio-service dependencies in addition to the

@@ -33,6 +33,20 @@ The main app starts via Gunicorn on `HOMEAUTO_PORT` (default `5000`).
 
 ## Runtime entrypoints
 
+## Remove generated artifacts
+
+The app and installer can generate local artifacts (for example `.venv`, `piper/`, `whisper.cpp/`, local database WAL/SHM files, upload payloads, and install logs).
+
+Use the cleanup helper from the repo root:
+
+```bash
+./scripts/cleanup_generated_artifacts.sh --dry-run
+./scripts/cleanup_generated_artifacts.sh
+```
+
+Use `--dry-run` first to preview removals.
+
+
 - `./start.sh` → Flask/Gunicorn app (`homeauto.wsgi:create_app()`)
 - `./start_audio_service.sh` → FastAPI/Uvicorn audio service
 - `./install.sh` → host bootstrap/dependency installer and environment setup
