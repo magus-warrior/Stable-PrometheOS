@@ -6,3 +6,18 @@ config.json
 app.log
 nohup.out
 .env
+
+# Runtime/build artifacts
+.venv/
+logs/*.log
+piper/
+whisper.cpp/
+bin/
+vosk-model.zip
+install_status.json
+homeauto.db-shm
+homeauto.db-wal
+homeauto/homeauto.db
+homeauto/homeauto.db-shm
+homeauto/homeauto.db-wal
+static/uploads/messages/
