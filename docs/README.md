@@ -1,5 +1,15 @@
 # HomeAuto Professional Automation Platform
 
+## Documentation Index
+
+- **New:** [`docs/app_overview.md`](app_overview.md) – code-scanned architecture, modules, and feature map.
+- [`docs/audio_service.md`](audio_service.md) – audio service behavior and endpoints.
+- [`docs/ssl_troubleshooting.md`](ssl_troubleshooting.md) – TLS and certificate troubleshooting.
+
+## What this file covers
+
+This file focuses on runtime configuration, environment variables, import/export semantics, and operational behaviors.
+
 HomeAuto is a professional automation platform for robots, homes, buildings, and custom projects, independent of third-party ecosystems like Google or Amazon.
 
 ## Environment Configuration
